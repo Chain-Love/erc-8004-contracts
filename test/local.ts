@@ -2,17 +2,17 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { network } from "hardhat";
 import { getAddress, keccak256, toHex, Hex, zeroAddress } from "viem";
-import { TESTNET_ADDRESSES } from "../scripts/addresses";
+import { getExpectedAddresses } from "../scripts/deployment-addresses";
 
 /**
  * Deployed vanity addresses (deterministic CREATE2 addresses)
  * Local tests always use testnet addresses (localhost is chainId 31337)
  */
-const DEPLOYED_ADDRESSES = TESTNET_ADDRESSES;
 
 describe("ERC8004 Registries", async function () {
   const { viem } = await network.connect("localhost");
   const publicClient = await viem.getPublicClient();
+  const DEPLOYED_ADDRESSES = await getExpectedAddresses(await publicClient.getChainId());
 
   // Helper function to extract agentId from Registered event
   async function getAgentIdFromRegistration(txHash: `0x${string}`) {

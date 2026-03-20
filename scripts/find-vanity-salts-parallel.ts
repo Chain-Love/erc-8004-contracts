@@ -176,7 +176,7 @@ async function main() {
   // Find salt for IdentityRegistry proxy (0x8004A)
   // Initialize with zero address
   console.log("Step 1: Finding salt for IdentityRegistry (0x8004A)...");
-  console.log("        Initialize with: 0x0000000000000000000000000000000000000000");
+  console.log("        Initialize with: 0x0000000000000000000000000000000000000000 (owner is fixed in MinimalUUPS for this fork)");
   const identityInitData = encodeFunctionData({
     abi: minimalUUPSArtifact.abi,
     functionName: "initialize",

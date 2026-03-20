@@ -19,7 +19,7 @@ MinimalUUPS:        0xd53dE688e0b0ad436FBdbDa00036832FF6499234
 IdentityRegistry:   0x8004A818BFB912233c491871b3d84c89A494BD9e
 ReputationRegistry: 0x8004B663056A597Dffe9eCcC1965A193B7388713
 ValidationRegistry: 0x8004Cb1BF31DAf7788923b405b754f57acEB4272
-Owner:              0x547289319C3e6aedB179C0b8e8aF0B5ACd062603
+Owner:              0x4F19EfE9f5Ba60bf6810C22E8FDecc001767e4Fe
 ```
 
 ## Prerequisites
@@ -97,7 +97,7 @@ Deploys the SAFE Singleton Factory using a pre-signed transaction. The factory a
 - ReputationRegistry proxy at `0x8004B663056A597Dffe9eCcC1965A193B7388713`
 - ValidationRegistry proxy at `0x8004Cb1BF31DAf7788923b405b754f57acEB4272`
 - All point to MinimalUUPS initially
-- Owner set to `0x547289319C3e6aedB179C0b8e8aF0B5ACd062603`
+- Owner set to `0x4F19EfE9f5Ba60bf6810C22E8FDecc001767e4Fe`
 
 **Phase 3:** Deploy real implementations via CREATE2
 - IdentityRegistryUpgradeable
@@ -151,11 +151,8 @@ Other data (feedback, validations, etc.) is stored in ERC-7201 namespaced storag
 
 ## Network Support
 
-Works on any network where SAFE Singleton Factory is deployed:
-- Ethereum Mainnet
-- Sepolia, Goerli (testnets)
-- Optimism, Arbitrum, Base, Polygon, etc.
-- Localhost (after running deploy-create2-factory.ts)
+This fork is configured for Filecoin mainnet, Filecoin testnet, and localhost.
+Add future networks by extending `scripts/addresses.ts` and `scripts/custom-chains.ts`.
 
 ## Result
 
@@ -164,4 +161,4 @@ Three proxies deployed at deterministic vanity addresses (same on all chains):
 - **ReputationRegistry**: `0x8004B663056A597Dffe9eCcC1965A193B7388713`
 - **ValidationRegistry**: `0x8004Cb1BF31DAf7788923b405b754f57acEB4272`
 
-Each proxy is upgradeable via UUPS pattern and owned by `0x547289319C3e6aedB179C0b8e8aF0B5ACd062603`.
+Each proxy is upgradeable via UUPS pattern and owned by `0x4F19EfE9f5Ba60bf6810C22E8FDecc001767e4Fe`.
