@@ -6,10 +6,10 @@ import dotenv from "dotenv";
 import {
   SAFE_SINGLETON_FACTORY,
   IMPLEMENTATION_SALTS,
-  getAddresses,
   getNetworkType,
 } from "./addresses";
 import { customChains } from "./custom-chains";
+import { getExpectedAddresses } from "./filecoin-addresses";
 // Load environment variables from .env file
 dotenv.config();
 
@@ -42,7 +42,7 @@ async function main() {
   // Get chainId and network-specific config
   const chainId = await publicClient.getChainId();
   const networkType = getNetworkType(chainId);
-  const EXPECTED_ADDRESSES = getAddresses(chainId);
+  const EXPECTED_ADDRESSES = await getExpectedAddresses(chainId);
 
   console.log("Upgrading ERC-8004 Vanity Proxies (Owner Phase)");
   console.log("================================================");

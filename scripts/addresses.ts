@@ -126,6 +126,21 @@ export const SAFE_SINGLETON_FACTORY = "0x914d7Fec6aaC8cd542e72Bca78B30650d45643d
  * Expected owner address
  */
 export const EXPECTED_OWNER = "0x547289319C3e6aedB179C0b8e8aF0B5ACd062603" as const;
+export const FILECOIN_EXPECTED_OWNER = "0x4F19EfE9f5Ba60bf6810C22E8FDecc001767e4Fe" as const;
+
+/**
+ * Filecoin-specific salts so deployments do not reuse upstream vanity proxies
+ */
+export const FILECOIN_VANITY_SALTS = {
+  identityRegistry: "0x0000000000000000000000000000000000000000000000000000000000000315" as Hex,
+  reputationRegistry: "0x0000000000000000000000000000000000000000000000000000000000000316" as Hex,
+  validationRegistry: "0x0000000000000000000000000000000000000000000000000000000000000317" as Hex,
+} as const;
+
+/**
+ * Filecoin-specific MinimalUUPS salt (for MinimalUUPSFilecoin)
+ */
+export const FILECOIN_MINIMAL_UUPS_SALT = "0x0000000000000000000000000000000000000000000000000000000000000314" as Hex;
 
 /**
  * Check if a chainId is a mainnet
@@ -169,6 +184,9 @@ export function getNetworkType(chainId: number): "mainnet" | "testnet" {
  */
 export function getAddresses(chainId: number) {
   validateChainId(chainId);
+  if (chainId === 314 || chainId === 314159) {
+    throw new Error("Filecoin proxy addresses are computed at runtime from FILECOIN_VANITY_SALTS");
+  }
   return isMainnet(chainId) ? MAINNET_ADDRESSES : TESTNET_ADDRESSES;
 }
 
@@ -178,6 +196,7 @@ export function getAddresses(chainId: number) {
  */
 export function getVanitySalts(chainId: number) {
   validateChainId(chainId);
+  if (chainId === 314 || chainId === 314159) return FILECOIN_VANITY_SALTS;
   return isMainnet(chainId) ? MAINNET_VANITY_SALTS : TESTNET_VANITY_SALTS;
 }
 
@@ -187,6 +206,7 @@ export function getVanitySalts(chainId: number) {
  */
 export function getMinimalUUPSContract(chainId: number): string {
   validateChainId(chainId);
+  if (chainId === 314 || chainId === 314159) return "MinimalUUPSFilecoin";
   return isMainnet(chainId) ? "MinimalUUPSMainnet" : "MinimalUUPS";
 }
 
@@ -196,5 +216,14 @@ export function getMinimalUUPSContract(chainId: number): string {
  */
 export function getMinimalUUPSSalt(chainId: number): Hex {
   validateChainId(chainId);
+  if (chainId === 314 || chainId === 314159) return FILECOIN_MINIMAL_UUPS_SALT;
   return isMainnet(chainId) ? MAINNET_MINIMAL_UUPS_SALT : TESTNET_MINIMAL_UUPS_SALT;
+}
+
+/**
+ * Get the expected owner for a given chainId
+ */
+export function getExpectedOwner(chainId: number): string {
+  validateChainId(chainId);
+  return chainId === 314 || chainId === 314159 ? FILECOIN_EXPECTED_OWNER : EXPECTED_OWNER;
 }

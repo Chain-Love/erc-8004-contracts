@@ -4,9 +4,9 @@ import fs from "fs";
 import {
   SAFE_SINGLETON_FACTORY,
   IMPLEMENTATION_SALTS,
-  getAddresses,
   getNetworkType,
 } from "./addresses";
+import { getExpectedAddresses } from "./filecoin-addresses";
 
 /**
  * Upgrade vanity proxies using PRE-EXISTING pre-signed transactions
@@ -27,7 +27,7 @@ async function main() {
 
   // Get network-specific config
   const networkType = getNetworkType(chainId);
-  const addresses = getAddresses(chainId);
+  const addresses = await getExpectedAddresses(chainId);
 
   console.log("=".repeat(80));
   console.log("Upgrading ERC-8004 Vanity Proxies (Pre-Signed Transactions)");

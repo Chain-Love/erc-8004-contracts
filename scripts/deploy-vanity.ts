@@ -6,12 +6,12 @@ import dotenv from "dotenv";
 import {
   SAFE_SINGLETON_FACTORY,
   IMPLEMENTATION_SALTS,
-  getAddresses,
   getVanitySalts,
   getMinimalUUPSContract,
   getMinimalUUPSSalt,
   getNetworkType,
 } from "./addresses";
+import { getExpectedAddresses } from "./filecoin-addresses";
 
 // Load environment variables from .env file
 dotenv.config();
@@ -90,7 +90,7 @@ async function main() {
   // Get chainId and network-specific config
   const chainId = await publicClient.getChainId();
   const networkType = getNetworkType(chainId);
-  const EXPECTED_ADDRESSES = getAddresses(chainId);
+  const EXPECTED_ADDRESSES = await getExpectedAddresses(chainId);
   const VANITY_SALTS = getVanitySalts(chainId);
   const MINIMAL_UUPS_CONTRACT = getMinimalUUPSContract(chainId);
   const MINIMAL_UUPS_SALT = getMinimalUUPSSalt(chainId);
