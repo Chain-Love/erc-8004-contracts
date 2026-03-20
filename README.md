@@ -1,6 +1,6 @@
 # ERC-8004: Trustless Agents
 
-Implementation of the ERC-8004 protocol for agent discovery and trust through reputation and validation.
+Fork of the ERC-8004 Contracts. Deployment is managed by the Chain.Love team
 
 ### Contract Addresses
 
