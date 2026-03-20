@@ -11,6 +11,18 @@ export const customChains: Record<string, ReturnType<typeof defineChain>> = {
     nativeCurrency: { name: "OKB", symbol: "OKB", decimals: 18 },
     rpcUrls: { default: { http: ["https://testrpc.xlayer.tech"] } },
   }),
+  filecoinTestnet: defineChain({
+    id: 314159,
+    name: "Filecoin Testnet",
+    nativeCurrency: { name: "tFIL", symbol: "tFIL", decimals: 18 },
+    rpcUrls: { default: { http: ["https://calibration.filecoin.chain.love/rpc/v1"] } },
+  }),
+  filecoinMainnet: defineChain({
+    id: 314,
+    name: "Filecoin Mainnet",
+    nativeCurrency: { name: "FIL", symbol: "FIL", decimals: 18 },
+    rpcUrls: { default: { http: ["https://filecoin.chain.love/rpc/v1"] } },
+  }),
   goatTestnet: defineChain({
     id: 48816,
     name: "GOAT Testnet3",
