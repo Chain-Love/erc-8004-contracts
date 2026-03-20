@@ -26,7 +26,7 @@ Proxies are deployed at deterministic vanity addresses using CREATE2:
 IdentityRegistry:   0x8004A818BFB912233c491871b3d84c89A494BD9e
 ReputationRegistry: 0x8004B663056A597Dffe9eCcC1965A193B7388713
 ValidationRegistry: 0x8004Cb1BF31DAf7788923b405b754f57acEB4272
-Owner:              0x547289319C3e6aedB179C0b8e8aF0B5ACd062603
+Owner:              0x4F19EfE9f5Ba60bf6810C22E8FDecc001767e4Fe
 ```
 
 ### MinimalUUPS Placeholder Strategy
@@ -47,7 +47,7 @@ To achieve deterministic vanity addresses, we use a two-phase deployment:
    - Lightweight placeholder implementation
    - Stores `_identityRegistry` at slot 0 (same as real implementations)
    - Allows upgrade to real implementation
-   - Owner hardcoded to `0x547289319C3e6aedB179C0b8e8aF0B5ACd062603`
+   - Owner hardcoded to `0x4F19EfE9f5Ba60bf6810C22E8FDecc001767e4Fe`
 
 2. **Implementation Contracts** (`contracts/*Upgradeable.sol`)
    - Contains the actual business logic

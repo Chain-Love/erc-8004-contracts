@@ -1,4 +1,5 @@
 import hre from "hardhat";
+import { EXPECTED_OWNER } from "./addresses";
 
 /**
  * Fund the owner address with ETH on localhost for testing
@@ -9,8 +10,8 @@ async function main() {
   const publicClient = await viem.getPublicClient();
   const [deployer] = await viem.getWalletClients();
 
-  // Owner address (hardcoded from MinimalUUPS.sol line 19)
-  const ownerAddress = "0x547289319C3e6aedB179C0b8e8aF0B5ACd062603" as `0x${string}`;
+  // Owner address for the default local deployment flow
+  const ownerAddress = EXPECTED_OWNER as `0x${string}`;
 
   console.log("Funding Owner Address on Localhost");
   console.log("===================================");
